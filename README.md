@@ -121,7 +121,8 @@ was minimized to F=B'D'+BD.
 and successfully implemented using Verilog HDL.
 
 ## OUTPUT
-<img width="1156" height="575" alt="Screenshot 2026-12-02 153659" src="https://github.com/user-attachments/assets/bca9fad7-689d-4726-aa0c-715d67f52a41" />
+<img width="667" height="218" alt="Screenshot 2026-12-02 154733" src="https://github.com/user-attachments/assets/49193d3a-ab78-4e2f-be17-cd937a4cd635" />
+
 
 
 
