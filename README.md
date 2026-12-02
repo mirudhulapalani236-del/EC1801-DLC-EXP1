@@ -20,11 +20,44 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
-
+module fun (
+input wire A, 
+input wire B, 
+output wire F 
+); 
+assign F = (~A) | B ;    // F = A' + B 
+endmodule
 
 
 ## TestBench Program
+// gedit tb.v
+module tb;
+    reg A, B;
+    wire F;
+    // Instantiate the design under test (DUT)
+    fun uut (
+        .A(A),
+        .B(B),
+        .F(F)
+    );
 
+    initial begin
+        // ---- VCD dump setup ----
+        $dumpfile("fun.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
+
+        // ---- Apply all 4 input combinations ----
+        $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
+
+        A = 0; B = 0; #10;
+        A = 0; B = 1; #10;
+        A = 1; B = 0; #10;
+        A = 1; B = 1; #10;
+
+        #10 $finish;
+    end
+
+endmodule
 
 
 
@@ -33,8 +66,9 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
     
 ## Truth Table
- 
-<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/dd4ba5b9-016b-4ae5-a693-f309c60c4c0e" />
+ <img width="550" height="208" alt="Screenshot 2026-12-02 153014" src="https://github.com/user-attachments/assets/f37df437-c82d-4799-b649-77828851cfe4" />
+
+
 
 ## Simulation Procedure
 STEP 1 – Open Terminal
@@ -75,6 +109,9 @@ o	F
 4.	Run/inspect the waveform.
 5.	Verify that F = 1 whenever B and D are equal.
 6.	Verify that F = 0 whenever B and D are different.
+<img width="237" height="117" alt="Screenshot 2026-12-02 152028" src="https://github.com/user-attachments/assets/b5531caa-a04b-492f-86c4-3cfdae727ec3" />
+
+   
 The waveform should agree with the truth table.
  
 ### Expected Result
